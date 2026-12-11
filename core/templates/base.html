@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Jawad Ahmad | Cybersecurity Portfolio{% endblock %}</title>
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts - Inter for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS for dark theme and animations -->
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --bg-secondary: #101010;
+            --fg: #e0e0e0;
+            --muted: #999;
+            --accent: #00ff88; /* Emerald green */
+            --accent-glow: #00ff88;
+            --card: #141414;
+            --border: #222;
+            --border-hover: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--fg);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        /* Name — exact gradient from the reference site: emerald -> cyan */
+        .glitch {
+            background: linear-gradient(135deg, #00ff88 0%, #00ccff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: #00ff88;
+        }
+
+        /* Typing animation — driven by JavaScript; CSS only draws the caret */
+        .typing-container {
+            min-height: 1.5em;
+            display: inline-block;
+            vertical-align: bottom;
+        }
+
+        .typing-text {
+            display: inline-block;
+            white-space: nowrap;
+            color: var(--accent);
+            border-right: 3px solid var(--accent);
+            animation: blink 0.8s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { border-color: var(--accent); }
+            50% { border-color: transparent; }
+        }
+
+        /* Pulsing badge dot */
+        .badge-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0,255,136,0.7); }
+            50% { box-shadow: 0 0 0 15px rgba(0,255,136,0); }
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0,255,136,0.05);
+            border: 1px solid rgba(0,255,136,0.2);
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-size: 0.85rem;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        /* Section underline */
+        .section-underline {
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            margin: 8px auto 1rem;
+            border-radius: 2px;
+        }
+
+        /* Card hover */
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 0 30px rgba(0,255,136,0.15);
+            border-color: var(--accent);
+        }
+
+        /* Skill tags */
+        .skill-tag {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            background: #1a1a1a;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--fg);
+            transition: all 0.2s ease;
+        }
+
+        .skill-tag:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg);
+            transform: translateY(-1px);
+        }
+
+        /* Lab tags */
+        .lab-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .lab-tags span {
+            background: rgba(0,255,136,0.1);
+            color: var(--accent);
+            padding: 0.3rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        /* FYP Status badge */
+        .fyp-status {
+            display: inline-block;
+            background: rgba(0,255,136,0.1);
+            color: var(--accent);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Nav link underline */
+        .nav-link {
+            position: relative;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        /* Button styles */
+        .btn-primary {
+            display: inline-block;
+            padding: 0.85rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            transition: all 0.3s;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            padding: 0.85rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 2px solid var(--border);
+            color: var(--fg);
+            transition: all 0.3s;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Certificate card as link */
+        .cert-card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .cert-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 30px rgba(0,255,136,0.15);
+        }
+
+        .cert-image {
+            transition: transform 0.3s ease;
+        }
+
+        .cert-card:hover .cert-image {
+            transform: scale(1.05);
+        }
+
+        /* FYP Card */
+        .fyp-card {
+            background: var(--card);
+            border: 2px solid rgba(0,255,136,0.3);
+            border-radius: 16px;
+            box-shadow: 0 0 40px rgba(0,255,136,0.08);
+        }
+
+        .fyp-subtitle {
+            color: var(--accent);
+            font-size: 1.05rem;
+            margin-bottom: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .fyp-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1rem;
+        }
+
+        .fyp-list li {
+            color: #b0b0b0;
+            font-size: 0.95rem;
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 0.6rem;
+            line-height: 1.5;
+        }
+
+        .fyp-list li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        .fyp-list li strong {
+            color: var(--fg);
+        }
+
+        .fyp-desc {
+            color: #999;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* Profile image */
+        .hero-profile {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+            box-shadow: 0 0 30px rgba(0,255,136,0.3);
+            margin: 0 auto 1.5rem;
+            display: block;
+        }
+
+        .hero-profile-placeholder {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 3px solid var(--accent);
+            box-shadow: 0 0 30px rgba(0,255,136,0.3);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--accent) 0%, #00ccff 100%);
+        }
+
+        .hero-profile-placeholder span {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--bg);
+        }
+
+        /* Reduced motion for accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            .glitch::before,
+            .glitch::after {
+                animation: none;
+            }
+            .typing-text {
+                animation: none;
+                border-right: none;
+                width: 100%;
+            }
+            .badge-dot,
+            .fyp-status-dot {
+                animation: none;
+            }
+            .card-hover:hover {
+                transform: none;
+            }
+            .nav-link::after {
+                transition: none;
+            }
+            .skill-tag:hover {
+                transform: none;
+            }
+            .btn-primary:hover,
+            .btn-secondary:hover {
+                transform: none;
+            }
+            .cert-image {
+                transition: none;
+            }
+        }
+
+        /* Focus visible for accessibility */
+        *:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* Mobile menu */
+        .mobile-menu-enter {
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .mobile-menu-exit {
+            animation: slideOut 0.3s ease-in;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(100%); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideOut {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(100%); }
+        }
+    </style>
+</head>
+<body class="bg-[var(--bg)]">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-[var(--bg-secondary)]/97 border-b border-[var(--border)]/50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#home" class="text-xl font-bold text-[var(--accent)] tracking-wider">JAWAD.SEC</a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#about" class="nav-link text-sm font-semibold text-[var(--muted)] hover:text-[var(--accent)] uppercase tracking-wider">About</a>
+                    <a href="#fyp" class="nav-link text-sm font-semibold text-[var(--muted)] hover:text-[var(--accent)] uppercase tracking-wider">FYP</a>
+                    <a href="#research" class="nav-link text-sm font-semibold text-[var(--muted)] hover:text-[var(--accent)] uppercase tracking-wider">Research</a>
+                    <a href="#certificates" class="nav-link text-sm font-semibold text-[var(--muted)] hover:text-[var(--accent)] uppercase tracking-wider">Certificates</a>
+                    <a href="#labs" class="nav-link text-sm font-semibold text-[var(--muted)] hover:text-[var(--accent)] uppercase tracking-wider">Labs</a>
+                    <a href="#contact" class="nav-link text-sm font-semibold text-[var(--muted)] hover:text-[var(--accent)] uppercase tracking-wider">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="menu-toggle" class="md:hidden p-2 text-[var(--muted)] hover:text-[var(--accent)] transition-colors" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 top-0 right-0 bg-[var(--bg-secondary)]/98 hidden z-40 md:hidden">
+        <div class="flex flex-col h-screen p-8 gap-6 pt-20">
+            <a href="#about" class="text-lg font-medium text-gray-300 hover:text-[var(--accent)] transition-colors">About</a>
+            <a href="#fyp" class="text-lg font-medium text-gray-300 hover:text-[var(--accent)] transition-colors">FYP</a>
+            <a href="#research" class="text-lg font-medium text-gray-300 hover:text-[var(--accent)] transition-colors">Research</a>
+            <a href="#certificates" class="text-lg font-medium text-gray-300 hover:text-[var(--accent)] transition-colors">Certificates</a>
+            <a href="#labs" class="text-lg font-medium text-gray-300 hover:text-[var(--accent)] transition-colors">Labs</a>
+            <a href="#contact" class="text-lg font-medium text-gray-300 hover:text-[var(--accent)] transition-colors">Contact</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[var(--bg-secondary)] py-8 border-t border-[var(--border)]/50">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-[var(--muted)] text-sm">© 2026 Jawad Ahmad. Built with Django & Tailwind CSS.</p>
+            <p class="text-[var(--muted)] text-xs mt-1">Designed with Inter font. Dark theme with emerald accents.</p>
+        </div>
+    </footer>
+
+    {% block extra_scripts %}{% endblock %}
+
+    <!-- Scripts -->
+    <script>
+        // Tailwind config
+        tailwindcss.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        border: 'var(--border)',
+                        input: 'var(--border)',
+                        ring: 'var(--accent)',
+                    }
+                }
+            }
+        }
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (menuToggle && mobileMenu) {
+            menuToggle.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                menuToggle.setAttribute('aria-expanded', !isHidden);
+
+                // Animate menu
+                if (!isHidden) {
+                    mobileMenu.classList.remove('mobile-menu-exit');
+                    mobileMenu.classList.add('mobile-menu-enter');
+                } else {
+                    mobileMenu.classList.remove('mobile-menu-enter');
+                    mobileMenu.classList.add('mobile-menu-exit');
+                }
+            });
+
+            // Close mobile menu on link click
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    const navHeight = document.querySelector('nav').offsetHeight;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Active nav link on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const navHeight = document.querySelector('nav').offsetHeight;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - navHeight - 100;
+                const sectionHeight = section.offsetHeight;
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

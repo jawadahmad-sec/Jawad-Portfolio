@@ -1,0 +1,351 @@
+{% extends "base.html" %}
+{% load static custom_filters %}
+
+{% block title %}Jawad Ahmad | Cybersecurity Portfolio{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section id="home" class="min-h-screen flex items-center justify-center px-4 pt-20 pb-24">
+    <div class="max-w-7xl mx-auto text-center px-4 py-12">
+        <!-- Profile Image -->
+        {% if profile.profile_image %}
+        <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}" class="hero-profile">
+        {% else %}
+        <div class="hero-profile-placeholder">
+            <span>{{ profile.name|first }}</span>
+        </div>
+        {% endif %}
+
+        <!-- Badge -->
+        <div class="badge mb-6">
+            <span class="badge-dot"></span> Open to Internship Opportunities
+        </div>
+
+        <!-- Name with Glitch Effect -->
+        <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 tracking-tight">
+            <span class="glitch" data-text="JAWAD AHMAD">JAWAD AHMAD</span>
+        </h1>
+
+        <!-- Value Proposition -->
+        <p class="value-prop text-lg md:text-xl text-[var(--muted)] max-w-2xl mx-auto mb-10 leading-relaxed">
+            BSCS student at University of Malakand.<br>
+            Building a research-driven Mini SOC for my Final Year Project.
+        </p>
+
+        <!-- Typing Animation -->
+        <div class="typing-container mb-10">
+            <span id="typingText" class="typing-text"></span>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="btn-group flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="#fyp" class="btn-primary">View My FYP</a>
+            {% if profile.cv_file %}
+            <a href="{{ profile.cv_file.url }}" download class="btn-secondary">📄 Download CV</a>
+            {% else %}
+            <a href="#contact" class="btn-secondary">📄 Download CV</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-20 md:py-28 px-4 bg-[var(--bg-secondary)]">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">About Me</h2>
+            <div class="section-underline"></div>
+        </div>
+
+        <div class="max-w-3xl mx-auto text-center mb-16">
+            <p class="text-lg md:text-xl text-gray-300 leading-relaxed">
+                {{ profile.bio|default:"I'm a BSCS (7th semester) student at the University of Malakand, focused on cybersecurity. My Final Year Project centers on designing and evaluating a lightweight alert correlation engine for a resource-constrained Mini SOC. I'm interested in SOC operations, threat detection, and open-source security tools." }}
+            </p>
+        </div>
+
+        <!-- Skills -->
+        <div class="flex flex-wrap justify-center gap-3">
+            <span class="skill-tag">Linux</span>
+            <span class="skill-tag">Networking</span>
+            <span class="skill-tag">VirtualBox</span>
+            <span class="skill-tag">Kali Linux</span>
+            <span class="skill-tag">Parrot OS</span>
+            <span class="skill-tag">Suricata IDS</span>
+            <span class="skill-tag">Wazuh SIEM</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Bash</span>
+            <span class="skill-tag">MITRE ATT&CK</span>
+            <span class="skill-tag">Filebeat</span>
+            <span class="skill-tag">OpenSearch</span>
+        </div>
+    </div>
+</section>
+
+<!-- Final Year Project Section -->
+<section id="fyp" class="py-20 md:py-28 px-4 bg-[var(--bg)]">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Final Year Project</h2>
+            <div class="section-underline"></div>
+        </div>
+
+        {% if fyp_project %}
+        <div class="fyp-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 md:p-12 card-hover">
+            <div class="fyp-status mb-6">
+                {{ fyp_project.status|default:"Live SOC detecting incidents — experiments next" }}
+            </div>
+
+            <h3 class="text-2xl md:text-3xl font-bold text-white mb-6">{{ fyp_project.title }}</h3>
+
+            <p class="fyp-desc text-gray-300 mb-8 leading-relaxed max-w-4xl">
+                {{ fyp_project.description|default:"A Bachelor's Final Year Project building a fully open-source Security Operations Center with a custom Python correlation engine. The system integrates Suricata, Wazuh, and Filebeat to detect, correlate, and prioritize internal network threats. Evaluated through a three-configuration comparison (network-only, host-only, correlated) across six attack scenarios and 180 controlled experiments. Built for small organizations that cannot afford commercial SIEM solutions." }}
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div>
+                    <h4 class="fyp-subtitle text-[var(--accent)] font-semibold text-sm uppercase tracking-wider mb-3">Research Question</h4>
+                    <p class="fyp-text text-gray-300">
+                        Can a lightweight, rule-based correlation engine reduce duplicate SOC alerts while preserving detection coverage in a resource-constrained Mini SOC?
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="fyp-subtitle text-[var(--accent)] font-semibold text-sm uppercase tracking-wider mb-3">Current Status</h4>
+                    <ul class="fyp-list space-y-2">
+                        <li class="flex items-center gap-2 text-gray-300">✅ Working SOC with 3 monitored endpoints (Linux, Windows, SOC-Server)</li>
+                        <li class="flex items-center gap-2 text-gray-300">✅ 1,200+ alerts collected and indexed in Wazuh</li>
+                        <li class="flex items-center gap-2 text-gray-300">✅ Custom Python correlation engine detecting real incidents</li>
+                        <li class="flex items-center gap-2 text-gray-300">✅ 10 MITRE ATT&CK techniques auto-mapped from live attacks</li>
+                        <li class="flex items-center gap-2 text-gray-300">✅ First correlated incident detected — 3 alerts → 1 incident</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div>
+                    <h4 class="fyp-subtitle text-[var(--accent)] font-semibold text-sm uppercase tracking-wider mb-3">What I Built</h4>
+                    <ul class="fyp-list space-y-2">
+                        <li class="flex items-center gap-2 text-gray-300">Integrated Suricata + Wazuh + Filebeat + custom Python correlation engine</li>
+                        <li class="flex items-center gap-2 text-gray-300">4-VM isolated lab: Kali, Metasploitable 3, Windows 10, Ubuntu SOC-Server</li>
+                        <li class="flex items-center gap-2 text-gray-300">68,753+ Suricata rules loaded, plus custom direction-agnostic detection rules</li>
+                        <li class="flex items-center gap-2 text-gray-300">Wazuh agents deployed on Linux and Windows endpoints</li>
+                        <li class="flex items-center gap-2 text-gray-300">MITRE ATT&CK auto-mapping enabled</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="fyp-subtitle text-[var(--accent)] font-semibold text-sm uppercase tracking-wider mb-3">How I'm Evaluating It</h4>
+                    <ul class="fyp-list space-y-2">
+                        <li class="flex items-center gap-2 text-gray-300">Three configurations: network-only, host-only, correlated</li>
+                        <li class="flex items-center gap-2 text-gray-300">6 attack scenarios × 10 repetitions = 180 experiments</li>
+                        <li class="flex items-center gap-2 text-gray-300">Metrics: detection rate, false positives, latency, ATT&CK coverage, alert reduction, resource use</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h4 class="fyp-subtitle text-[var(--accent)] font-semibold text-sm uppercase tracking-wider mb-3">Stack</h4>
+            <div class="lab-tags flex flex-wrap gap-2 mb-8">
+                <span class="skill-tag">Suricata</span>
+                <span class="skill-tag">Wazuh</span>
+                <span class="skill-tag">Filebeat</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">Ubuntu Server</span>
+                <span class="skill-tag">Kali Linux</span>
+                <span class="skill-tag">VirtualBox</span>
+                <span class="skill-tag">Nmap</span>
+                <span class="skill-tag">Metasploit</span>
+                <span class="skill-tag">MITRE ATT&CK</span>
+            </div>
+
+            {% if fyp_project.github_link %}
+            <a href="{{ fyp_project.github_link }}" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex">🐙 View on GitHub</a>
+            {% endif %}
+        </div>
+        {% else %}
+        <div class="text-center py-16">
+            <p class="text-[var(--muted)] mb-4">No Final Year Project marked yet.</p>
+            <a href="/admin/" class="btn-primary">Add FYP in Admin</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Research Interests Section -->
+<section id="research" class="py-20 md:py-28 px-4 bg-[var(--bg-secondary)]">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Research Interests</h2>
+            <div class="section-underline"></div>
+        </div>
+
+        {% if research_interests %}
+        <ul class="research-list max-w-2xl mx-auto space-y-4">
+            {% for interest in research_interests %}
+            <li class="flex items-center gap-4 p-4 bg-[var(--card)] border border-[var(--border)] rounded-xl card-hover">
+                <div class="w-2 h-2 rounded-full bg-[var(--accent)] flex-shrink-0"></div>
+                <span class="text-lg text-gray-200">{{ interest.title }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="text-center py-8">
+            <p class="text-[var(--muted)]">No research interests added yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Certificates Section -->
+<section id="certificates" class="py-20 md:py-28 px-4 bg-[var(--bg)]">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Certifications</h2>
+            <div class="section-underline"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for cert in certifications %}
+            <a href="{{ cert.verification_url }}" target="_blank" rel="noopener noreferrer" class="cert-card bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden card-hover">
+                {% if cert.image %}
+                <div class="aspect-video overflow-hidden">
+                    <img src="{{ cert.image.url }}" alt="{{ cert.title }}" class="cert-image w-full h-full object-cover">
+                </div>
+                {% else %}
+                <div class="aspect-video bg-gradient-to-br from-[var(--border)] to-[var(--card)] flex items-center justify-center">
+                    <span class="text-4xl font-bold text-[var(--border)]">{{ cert.title|first }}</span>
+                </div>
+                {% endif %}
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-white mb-1">{{ cert.title }}</h3>
+                    <p class="text-sm text-gray-400">{{ cert.issuer }}</p>
+                </div>
+            </a>
+            {% empty %}
+            <div class="col-span-full text-center py-12">
+                <p class="text-[var(--muted)]">No certifications added yet. <a href="/admin/" class="text-[var(--accent)] hover:underline">Add one</a> from the admin panel.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Labs Section (using regular projects) -->
+<section id="labs" class="py-20 md:py-28 px-4 bg-[var(--bg-secondary)]">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Labs & Projects</h2>
+            <div class="section-underline"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for project in projects %}
+            {% if not project.is_fyp %}
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 card-hover">
+                <h3 class="text-xl font-bold text-white mb-2">{{ project.title }}</h3>
+                <p class="text-gray-300 mb-4 line-clamp-3">{{ project.description }}</p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    {% for tech in project.tech_stack|split:"," %}
+                    <span class="skill-tag">{{ tech|trim }}</span>
+                    {% endfor %}
+                </div>
+                <div class="flex gap-3">
+                    {% if project.github_link %}
+                    <a href="{{ project.github_link }}" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] text-sm font-medium hover:underline flex items-center gap-1">
+                        🐙 GitHub
+                    </a>
+                    {% endif %}
+                    {% if project.live_demo_url %}
+                    <a href="{{ project.live_demo_url }}" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] text-sm font-medium hover:underline flex items-center gap-1">
+                        🔗 Demo
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+            {% empty %}
+            <div class="col-span-full text-center py-12">
+                <p class="text-[var(--muted)]">No labs/projects added yet. <a href="/admin/" class="text-[var(--accent)] hover:underline">Add one</a> from the admin panel.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-20 md:py-28 px-4 bg-[var(--bg)]">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Contact</h2>
+            <div class="section-underline"></div>
+        </div>
+
+        <div class="max-w-xl mx-auto text-center">
+            <p class="text-gray-300 mb-8">Interested in working together? I'm open to internship opportunities and freelance projects in cybersecurity, SOC operations, and Linux engineering.</p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="mailto:{{ profile.email }}" class="btn-primary">📧 Email Me</a>
+                {% if profile.github_url %}
+                <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="btn-secondary">🐙 GitHub</a>
+                {% endif %}
+                {% if profile.linkedin_url %}
+                <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="btn-secondary">💼 LinkedIn</a>
+                {% endif %}
+            </div>
+
+            <p class="text-[var(--muted)] text-sm mt-8">Or reach me at: <a href="mailto:{{ profile.email }}" class="text-[var(--accent)] hover:underline">{{ profile.email }}</a></p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Typing animation
+    const typingTexts = [
+        "Cybersecurity Engineer",
+        "SOC Analyst",
+        "Mini SOC Builder",
+        "Threat Detection Researcher",
+        "Open Source Advocate",
+        "Linux Engineer"
+    ];
+
+    const typingElement = document.getElementById('typingText');
+    let textIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    let typingSpeed = 100;
+
+    function type() {
+        if (!typingElement) return;
+
+        const currentText = typingTexts[textIndex];
+
+        if (isDeleting) {
+            typingElement.textContent = currentText.substring(0, charIndex - 1);
+            charIndex--;
+            typingSpeed = 50;
+        } else {
+            typingElement.textContent = currentText.substring(0, charIndex + 1);
+            charIndex++;
+            typingSpeed = 100;
+        }
+
+        if (!isDeleting && charIndex === currentText.length) {
+            isDeleting = true;
+            typingSpeed = 2000; // Pause at end
+        } else if (isDeleting && charIndex === 0) {
+            isDeleting = false;
+            textIndex = (textIndex + 1) % typingTexts.length;
+            typingSpeed = 500; // Pause before next
+        }
+
+        setTimeout(type, typingSpeed);
+    }
+
+    // Start typing animation
+    document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(type, 1000);
+    });
+</script>
+{% endblock %}
