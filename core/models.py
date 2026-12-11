@@ -19,6 +19,7 @@ class Profile(models.Model):
     title = models.CharField(max_length=200, help_text="Professional title/role", blank=True)
     bio = models.TextField(help_text="Short professional bio")
     email = models.EmailField(max_length=100, help_text="Contact email")
+    whatsapp = models.CharField(max_length=50, blank=True, help_text="WhatsApp number (e.g. +923001234567)")
     profile_image = models.ImageField(
         upload_to=profile_image_path,
         blank=True,
@@ -33,6 +34,7 @@ class Profile(models.Model):
     )
     github_url = models.URLField(blank=True, help_text="GitHub profile URL")
     linkedin_url = models.URLField(blank=True, help_text="LinkedIn profile URL")
+    credly_url = models.URLField(blank=True, help_text="Credly profile URL")
 
     def __str__(self):
         return self.name
