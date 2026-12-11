@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://jawadahmad-sec.github.io/jawad-ahmad-portfolio/sitemap.xml
+
+# Disallow admin and private areas
+Disallow: /admin/
+Disallow: /media/
+Disallow: /static/
+Disallow: /accounts/
